@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registracija</title>
+    <meta charset="UTF-8" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="/js/funkcije.js"></script>
+    <script src="/js/registracija.js"></script>
+</head>
+
+<body>
+    <header>#navigacija#</header>
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <h1 class="mb-4">Registracija</h1>
+                <div id="poruka" class="text-danger mb-3"></div>
+                <form class="card card-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="ime">Ime</label>
+                        <input class="form-control" type="text" name="ime" id="ime" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="prezime">Prezime</label>
+                        <input class="form-control" type="text" name="prezime" id="prezime" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="adresa">Adresa</label>
+                        <input class="form-control" type="text" name="adresa" id="adresa" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="lozinka">Lozinka</label>
+                        <input class="form-control" type="password" name="lozinka" id="lozinka" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Email</label>
+                        <input class="form-control" type="email" name="email" id="email" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="korime">Korisničko ime</label>
+                        <input class="form-control" type="text" name="korime" id="korime" />
+                    </div>
+                    <button class="btn btn-success w-100" type="submit">Registriraj</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-light py-3 mt-4">
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
