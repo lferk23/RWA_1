@@ -1,0 +1,22 @@
+{
+	"name": "zadaca_01",
+	"version": "1.0.0",
+	"description": "",
+	"main": "build/server.js",
+	"type": "module",
+	"scripts": {
+		"zadaca": "node build/server.js",
+		"pripremi": "npm link --save --package-lock false express express-session cookie-parser sqlite3 sqlite cors jsonwebtoken nodemailer base32-encoding totp-generator better-sqlite3 formidable",
+		"compile": "tsc --watch false",
+		"copy-files": "copyfiles -u 1 src/**/*.html src/**/*.css src/**/*.jpg 'src/**/*.js' build/",
+		"clean": "rm -r build/*",
+		"server": "node build/server.js podaci/konfiguracija.csv",
+		"start": "npm run server",
+		"start-spider": "npm run pripremi && npm run server",
+		"start-local": "npm run clean; npm run compile && npm run copy-files && npm run server",
+		"debug": "npm run compile && npm run copy-files && node --enable-source-maps --inspect-brk=9229 build/server.js",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"author": "lferk23",
+	"license": "ISC"
+}

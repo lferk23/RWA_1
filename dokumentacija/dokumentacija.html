@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dokumentacija</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    #navigacija#
+
+    <main class="container pb-5">
+
+        <section class="mb-5">
+            <h2 class="h4 mb-3">Autor</h2>
+            <div class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <img src="./oAutoru.jpg" alt="Autor" class="img-thumbnail" width="150" height="150">
+                </div>
+                <div class="col">
+                    <p class="mb-1"><strong>Ime i prezime:</strong> Leonarda Ferk</p>
+                    <p class="mb-1"><strong>FOI e-mail:</strong> lferk23@student.foi.hr</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="h4 mb-3">ERA model</h2>
+            <p class="text-muted">Kliknite na umanjeni prikaz za otvaranje pune slike u novoj kartici.</p>
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="./ERA.png" target="_blank">
+                        <img src="./ERA.png" alt="ERA model" class="img-fluid border"
+                            style="max-height: 220px; object-fit: contain;">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="h4 mb-3">Specifikacija REST servisa</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Metoda</th>
+                            <th>Putanja</th>
+                            <th>Opis</th>
+                            <th>Ulazni podaci</th>
+                            <th>Uspješan odgovor</th>
+                            <th>Greška (primjer)</th>
+                            <th>Tko smije</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/tmdb/filmovi</td>
+                            <td>Pretraga TMDB filmova</td>
+                            <td>query: stranica, trazi</td>
+                            <td>200 + TMDB rezultat</td>
+                            <td>401 neautoriziran</td>
+                            <td>prijavljeni (1/2/3)</td>
+                        </tr>
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/tmdb/filmovi/:id/slike</td>
+                            <td>Dohvat slika filma (poster/backdrop)</td>
+                            <td>param: id</td>
+                            <td>200 + lista slika</td>
+                            <td>417 loš ID / 500 TMDB greška</td>
+                            <td>prijavljeni (1/2/3)</td>
+                        </tr>
+
+
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/korisnici</td>
+                            <td>Registracija korisnika</td>
+                            <td>JSON: ime, prezime, email, adresa, korime, lozinka</td>
+                            <td>201 + poruka baze</td>
+                            <td>409 korime/email zauzet</td>
+                            <td>gost</td>
+                        </tr>
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/korisnici/:korime/prijava</td>
+                            <td>Prijava korisnika</td>
+                            <td>JSON: lozinka</td>
+                            <td>200 + {poruka:"Prijava uspješna"}</td>
+                            <td>401 krivi podaci / 403 blokiran</td>
+                            <td>gost</td>
+                        </tr>
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/korisnici/odjava</td>
+                            <td>Odjava korisnika</td>
+                            <td>nema</td>
+                            <td>200 {"poruka":"Uspješno ste odjavljeni."}</td>
+                            <td>500 greška sesije</td>
+                            <td>prijavljeni</td>
+                        </tr>
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/korisnici/:korime</td>
+                            <td>Dohvat korisnika</td>
+                            <td>param: korime</td>
+                            <td>200 + korisnik</td>
+                            <td>{"greska":"Nepostojeće korime"}</td>
+                            <td>svi</td>
+                        </tr>
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/status</td>
+                            <td>Status prijave</td>
+                            <td>sesija</td>
+                            <td>200 + prijavljen:false/true</td>
+                            <td>-</td>
+                            <td>svi</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/admin/korisnici</td>
+                            <td>Dohvat svih korisnika</td>
+                            <td>nema</td>
+                            <td>200 + niz korisnika</td>
+                            <td>403 nije admin</td>
+                            <td>admin</td>
+                        </tr>
+
+                        <tr>
+                            <td>PUT</td>
+                            <td>/api/admin/korisnici/:id/blokiraj</td>
+                            <td>Blokiranje korisnika</td>
+                            <td>param: id</td>
+                            <td>201 {"status":"blokiran"}</td>
+                            <td>403 ne može blokirati sebe</td>
+                            <td>admin</td>
+                        </tr>
+
+                        <tr>
+                            <td>PUT</td>
+                            <td>/api/admin/korisnici/:id/odblokiraj</td>
+                            <td>Odblokiranje korisnika</td>
+                            <td>param: id</td>
+                            <td>201 {"status":"odblokiran"}</td>
+                            <td>417 loš ID</td>
+                            <td>admin</td>
+                        </tr>
+
+                        <tr>
+                            <td>PUT</td>
+                            <td>/api/admin/korisnici/:id/uloga</td>
+                            <td>Promjena uloge</td>
+                            <td>JSON: novaUloga</td>
+                            <td>201 {"status":"uloga promijenjena"}</td>
+                            <td>403 zabrana promjene adminu</td>
+                            <td>admin</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/kolekcije/javne</td>
+                            <td>Javne kolekcije</td>
+                            <td>nema</td>
+                            <td>200 + niz kolekcija</td>
+                            <td>-</td>
+                            <td>svi</td>
+                        </tr>
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/kolekcije/moje</td>
+                            <td>Kolekcije korisnika</td>
+                            <td>sesija</td>
+                            <td>200 + kolekcije</td>
+                            <td>401 neautoriziran</td>
+                            <td>prijavljeni</td>
+                        </tr>
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/kolekcije/:id</td>
+                            <td>Dohvat kolekcije</td>
+                            <td>param: id</td>
+                            <td>200 + kolekcija</td>
+                            <td>403/404</td>
+                            <td>svi (ovisno o javnosti)</td>
+                        </tr>
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/kolekcije</td>
+                            <td>Kreiranje kolekcije</td>
+                            <td>JSON: naziv, opis?, javna?, istaknuta_slika?</td>
+                            <td>201 {"status":"uspjeh"}</td>
+                            <td>401/417</td>
+                            <td>prijavljeni</td>
+                        </tr>
+
+                        <tr>
+                            <td>PUT</td>
+                            <td>/api/kolekcije/:id</td>
+                            <td>Ažuriranje kolekcije</td>
+                            <td>JSON podaci kolekcije</td>
+                            <td>201 {"status":"uspjeh"}</td>
+                            <td>403/404</td>
+                            <td>vlasnik</td>
+                        </tr>
+
+                        <tr>
+                            <td>DELETE</td>
+                            <td>/api/kolekcije/:id</td>
+                            <td>Brisanje kolekcije</td>
+                            <td>param: id</td>
+                            <td>201 {"status":"uspjeh"}</td>
+                            <td>403/404</td>
+                            <td>vlasnik</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/admin/kolekcije</td>
+                            <td>Sve kolekcije (admin/mod)</td>
+                            <td>nema</td>
+                            <td>200 + kolekcije</td>
+                            <td>403</td>
+                            <td>admin/mod</td>
+                        </tr>
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/admin/kolekcije</td>
+                            <td>Kreiranje kolekcije (admin/mod)</td>
+                            <td>JSON: naziv, opis, javna</td>
+                            <td>201 {"status":"uspjeh","idKolekcija":X}</td>
+                            <td>417 validacija</td>
+                            <td>admin/mod</td>
+                        </tr>
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/admin/kolekcije/:id/korisnici</td>
+                            <td>Korisnici kolekcije</td>
+                            <td>param: id</td>
+                            <td>200 {kolekcija, obicni, dodijeljeni}</td>
+                            <td>404 kolekcija ne postoji</td>
+                            <td>admin/mod</td>
+                        </tr>
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/admin/kolekcije/:id/korisnici</td>
+                            <td>Dodavanje korisnika u kolekciju</td>
+                            <td>JSON: idKorisnik</td>
+                            <td>201 {"status":"dodano"}</td>
+                            <td>417 ID nedostaje</td>
+                            <td>admin/mod</td>
+                        </tr>
+
+                        <tr>
+                            <td>DELETE</td>
+                            <td>/api/admin/kolekcije/:id/korisnici/:idKorisnik</td>
+                            <td>Uklanjanje korisnika iz kolekcije</td>
+                            <td>param: id, idKorisnik</td>
+                            <td>201 {"status":"uklonjeno"}</td>
+                            <td>417 loš ID</td>
+                            <td>admin/mod</td>
+                        </tr>
+
+
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/kolekcije/:id/sadrzaj</td>
+                            <td>Sadržaj kolekcije</td>
+                            <td>param: id</td>
+                            <td>200 + niz sadržaja</td>
+                            <td>403/404/417</td>
+                            <td>svi (ovisno o javnosti)</td>
+                        </tr>
+
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/sadrzaj/dostupni</td>
+                            <td>Dostupni sadržaji korisnika</td>
+                            <td>query: kolekcija?</td>
+                            <td>200 + sadržaji</td>
+                            <td>401/403</td>
+                            <td>prijavljeni</td>
+                        </tr>
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/sadrzaj/tmdb</td>
+                            <td>Dodavanje TMDB slike</td>
+                            <td>JSON: idKolekcija, url, naziv?, javno?</td>
+                            <td>201 {"status":"uspjeh"}</td>
+                            <td>401/403/404/417</td>
+                            <td>vlasnik</td>
+                        </tr>
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/sadrzaj/upload</td>
+                            <td>Upload vlastite slike</td>
+                            <td>multipart: slika + idKolekcija, naziv?, autor?, javno?</td>
+                            <td>201 {"status":"uspjeh","url":"/slike/..."} </td>
+                            <td>401/403/404/417/500</td>
+                            <td>vlasnik</td>
+                        </tr>
+
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/sadrzaj/dupliciraj</td>
+                            <td>Kopiranje sadržaja</td>
+                            <td>JSON: idSadrzaj, idKolekcija</td>
+                            <td>201 {"status":"kopirano"}</td>
+                            <td>401/403/404/417</td>
+                            <td>vlasnik</td>
+                        </tr>
+
+                        <tr>
+                            <td>PUT</td>
+                            <td>/api/sadrzaj/:id</td>
+                            <td>Ažuriranje sadržaja</td>
+                            <td>JSON: naziv?, autor?, javno?, tip?</td>
+                            <td>201 {"status":"uspjeh"}</td>
+                            <td>403/404/417</td>
+                            <td>vlasnik</td>
+                        </tr>
+
+                        <tr>
+                            <td>DELETE</td>
+                            <td>/api/sadrzaj/:id</td>
+                            <td>Brisanje sadržaja</td>
+                            <td>param: id</td>
+                            <td>201 {"status":"uspjeh"}</td>
+                            <td>403/404/417</td>
+                            <td>vlasnik</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="mb-5">
+            <h2 class="h4 mb-3">Tablica funkcionalnosti</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Uloga</th>
+                            <th>Funkcionalnost</th>
+                            <th>Opis</th>
+                            <th>Napravljeno</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+
+                        <tr>
+                            <td rowspan="2">Gost</td>
+                            <td rowspan="2">Početna</td>
+                            <td>a) Vidi pregled javnih kolekcija sa istaknutom slikom.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>b) Može vidjeti javne multimedijske sadržaje u kolekciji.</td>
+                            <td>DA</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>Gost</td>
+                            <td>Dokumentacija</td>
+                            <td>a) Prikazuje stranicu dokumentacija.html opisanu kasnije.</td>
+                            <td>DA</td>
+                        </tr>
+
+
+                        <tr>
+                            <td rowspan="2">Gost</td>
+                            <td rowspan="2">Prijava, Odjava</td>
+                            <td>a) Korisnik se može prijaviti ili odjaviti. Prilikom prijave kreira se sesija dok se kod
+                                odjave ista briše.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>b) Ako tri puta unese pogrešna lozinka račun se blokira i administrator ga mora
+                                odblokirati prije daljneg korištenja.</td>
+                            <td>DA</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>Gost</td>
+                            <td>Registracija</td>
+                            <td>a) Gost se može samostalno registrirati kao novi korisnik. Kod dodavanja mora obavezno
+                                unjeti email, korisničko ime i lozinku. Opcionalno može
+                                unijeti ime, prezime i još barem 3 druga podatka po vlastitom odabiru. Lozinka se u bazu
+                                NE smije spremiti u čitljivom obliku i treba koristiti sol kod
+                                spremanja.</td>
+                            <td>DA</td>
+                        </tr>
+
+
+                        <tr>
+                            <td rowspan="5">Korisnik</td>
+                            <td rowspan="5">Kolekcije</td>
+                            <td>a) Vidi pregled svojih kolekcija sa istaknutom slikom.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>b) Može pregledati kolekciju i vidjeti multimedijske sadržaje odabrane kolekcije.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>c) Može promjeniti kolekciju u javnu/privatnu i promjeniti istaknutu sliku kolekcije.
+                            </td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>d) Može dodavati nove multimedijske sadržaje u kolekciju i brisati postojeće. Svaki
+                                sadržaj može biti javan ili privatan.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>e) Može vidjeti metapodatke sadržaja (naziv, autor, datum, veličina, tip, …).</td>
+                            <td>DA</td>
+                        </tr>
+
+                        <tr>
+                            <td rowspan="4">Korisnik</td>
+                            <td rowspan="4">Sadržaj</td>
+                            <td>a) Može pretraživati multimedijske sadržaje dohvaćene iz TMDB servisa. Upisom naziva
+                                pretražuju se zapisi TMDB servisa (npr. filmovi, serije, kompanije, …).</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>b) Odabirom zapisa prikazuju se multimedijski sadržaji (slika, video).</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>c) Mogu se zapisi dodati u kolekcije za kojima korisnik može upravljati, slika i video
+                                koji dolaze iz TMDB servisa se ne preuzimaju već se samo sprema putanja u bazu koja se
+                                koristi u prikazu.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>d) Može postaviti (eng. upload) novi vlasiti multimedijski sadržaj. Kod toga mora ručno
+                                dodati metapodatke ili ih učitati automatski ako je to moguće. Postavljanje sadržaja ide
+                                u poseban direktorij dok se u bazu sprema samo putanja i/ili naziv datoteke.</td>
+                            <td>DA</td>
+                        </tr>
+
+
+                        <tr>
+                            <td rowspan="2">Moderator</td>
+                            <td rowspan="2">Kolekcije</td>
+                            <td>a) Moderator kreira kolekcije.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>b) Dodjeljuje korisnike u kolekciju koji njome mogu upravljati. Jedan korisnik može
+                                imati više kolekcija, a jedna kolekcija može imati više korisnika koji njome upravljaju.
+                            </td>
+                            <td>DA</td>
+                        </tr>
+
+
+                        <tr>
+                            <td rowspan="3">Admin</td>
+                            <td rowspan="3">Korisnici</td>
+                            <td>a) Vidi popis i podatke svih korisnika.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>b) Može blokirati/odblokirati nekog korisnika. Ne može blokirati sam sebe. Blokirani
+                                korisnici su posebno označeni.</td>
+                            <td>DA</td>
+                        </tr>
+                        <tr>
+                            <td>c) Može promjeniti ulogu nekog običnog korisnika u moderatora i obratno.</td>
+                            <td>DA</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="bg-light py-3">
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

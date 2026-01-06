@@ -1,0 +1,35 @@
+<nav class="navbar navbar-light bg-light mb-3">
+	<div class="container">
+		<div class="d-flex flex-wrap gap-2">
+			<a class="btn btn-link" href="/">Početna</a>
+			<a class="btn btn-link" href="/moje-kolekcije">Moje kolekcije</a>
+			<a class="btn btn-link" href="/filmoviPretrazivanje">TMDB / Pretraga</a>
+			<a class="btn btn-link" href="/admin/kolekcije">Upravljanje kolekcijama</a>
+			<a class="btn btn-link" href="/admin/korisnici">Korisnici (admin)</a>
+			<a class="btn btn-link" href="/dokumentacija">Dokumentacija</a>
+			<span id="nav-auth">
+				<a class="btn btn-outline-primary btn-sm" href="/prijava">Prijava</a>
+				<a class="btn btn-primary btn-sm" href="/registracija">Registracija</a>
+			</span>
+		</div>
+	</div>
+</nav>
+<script>
+window.addEventListener("DOMContentLoaded", async () => {
+	try {
+		const odg = await fetch("/api/status", { credentials: "include" });
+		const navAuth = document.getElementById("nav-auth");
+		if (!navAuth) return;
+		if (odg.status !== 200) return;
+		const data = await odg.json();
+		if (data.prijavljen) {
+			navAuth.innerHTML = `
+				<span class="me-2 text-muted">Prijavljeni ste kao ${data.korime ?? ""}</span>
+				<a class="btn btn-outline-danger btn-sm" href="/odjava">Odjava</a>
+			`;
+		}
+	} catch (e) {
+		console.error(e);
+	}
+});
+</script>
